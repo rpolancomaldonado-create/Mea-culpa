@@ -206,7 +206,7 @@ const SHEET_CSV = '';
 
 // Datos de ejemplo mientras no hay hoja conectada
 let items = [
- {nombre:'Cupcakes personalizados',categoria:'Cupcakes',descripcion:'Con el tema, colores o logo de tu empresa. Ideales para eventos corporativos.',precio:'',foto:'fotos/cupcakes-personalizados.jpg'},
+ {nombre:'Cupcakes personalizados',categoria:'Cupcakes',descripcion:'Con el tema, colores o logo de tu empresa. Ideales para eventos corporativos.',precio:'200 c/u',foto:'fotos/cupcakes-personalizados.jpg'},
  {nombre:'Cupcakes de fruta',categoria:'Cupcakes',descripcion:'Betún de vainilla con fresa, kiwi y plátano.',precio:'',foto:'fotos/cupcakes-fruta.jpg'},
  {nombre:'Galletas decoradas',categoria:'Galletas',descripcion:'Decoradas a mano con glaseado: figuras, personajes y temporada.',precio:'',foto:'fotos/galletas.jpg'},
  {nombre:'Galletas de temporada',categoria:'Galletas',descripcion:'San Valentín, Día de Muertos, Navidad y otras fechas especiales.',precio:''},
@@ -222,7 +222,7 @@ let items = [
 const tones = ['var(--yel)','var(--pink)','var(--lav)','var(--mint)'];
 const esc = s => String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const waLink = msg => 'https://wa.me/'+WA+'?text='+encodeURIComponent(msg);
-const money = n => {const v=Number(String(n||'').replace(/[^\d.]/g,''));return v?'$'+v.toLocaleString('es-MX')+' MXN':'Pregunta el precio'};
+const money = n => {const t=String(n||'').trim(),m=t.match(/[\d.,]+/),v=m?Number(m[0].replace(/,/g,'')):0,u=m?t.slice(t.indexOf(m[0])+m[0].length).trim():'';return v?'$'+v.toLocaleString('es-MX')+' MXN'+(u?' '+u:''):'Pregunta el precio'};
 // Acepta enlaces de Google Drive ("Compartir > Cualquier persona con el enlace") y los convierte en imagen
 const img = u => {const m=String(u||'').match(/(?:\/d\/|id=)([\w-]{20,})/);return m&&/drive\.google/.test(u)?'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w800':u};
 const icon = document.querySelector('nav .wa svg').outerHTML;
